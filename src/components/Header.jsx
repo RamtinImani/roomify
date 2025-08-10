@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { HiCalendar, HiMinus, HiPlus, HiSearch } from "react-icons/hi";
 import { MdLocationOn } from "react-icons/md";
+import useOutsideClick from "../hooks/useOutsideClick";
 
 export default function Header() {
   const [destination, setDestination] = useState("");
@@ -10,6 +11,17 @@ export default function Header() {
     children: 0,
     room: 1,
   });
+
+  //! dropdown options handler
+  const handleOptions = (optionName, operation) => {
+    setOptions((prevOptions) => {
+      return {
+        ...prevOptions,
+        [optionName]:
+          operation === "inc" ? prevOptions[optionName] + 1 : prevOptions[optionName] - 1,
+      };
+    });
+  };
 
   return (
     <header className="header">
@@ -37,9 +49,16 @@ export default function Header() {
         {/* hotel options */}
         <div className="headerSearchItem">
           <div id="optionDropDown" onClick={() => setOpenOptions(!openOptions)}>
-            2 Adult(s) - 3 Children - 2 Room(s)
+            {options.adult} Adult(s) - {options.children} Children - {options.room} Room(s)
           </div>
-          {openOptions && <GuestOptionList options={options} />}
+
+          {openOptions && (
+            <GuestOptionList
+              options={options}
+              handleOptions={handleOptions}
+              setOpenOptions={setOpenOptions}
+            />
+          )}
           <span className="separator"></span>
         </div>
         {/* search button */}
@@ -53,29 +72,40 @@ export default function Header() {
   );
 }
 
-function GuestOptionList() {
+function GuestOptionList({ options, handleOptions, setOpenOptions }) {
+  const optionsRef = useRef();
+  useOutsideClick(optionsRef, "optionDropDown", () => setOpenOptions(false));
   return (
-    <div className="guestOptions">
-      <GuestOptionItem />
-      <GuestOptionItem />
-      <GuestOptionItem />
+    <div className="guestOptions" ref={optionsRef}>
+      <GuestOptionItem type="adult" options={options} minLimit={1} handleOptions={handleOptions} />
+      <GuestOptionItem
+        type="children"
+        options={options}
+        minLimit={0}
+        handleOptions={handleOptions}
+      />
+      <GuestOptionItem type="room" options={options} minLimit={1} handleOptions={handleOptions} />
     </div>
   );
 }
 
-function GuestOptionItem() {
+function GuestOptionItem({ type, options, minLimit, handleOptions }) {
   return (
     <div className="guestOptionItem">
-      <span className="optionText">adult</span>
+      <span className="optionText">{type}</span>
 
       <div className="optionCounter">
-        <button className="optionCounterBtn">
+        <button
+          onClick={() => handleOptions(type, "dec")}
+          className="optionCounterBtn"
+          disabled={options[type] <= minLimit}
+        >
           <HiMinus className="icon" />
         </button>
 
-        <span>2</span>
+        <span>{options[type]}</span>
 
-        <button className="optionCounterBtn">
+        <button onClick={() => handleOptions(type, "inc")} className="optionCounterBtn">
           <HiPlus className="icon" />
         </button>
       </div>
