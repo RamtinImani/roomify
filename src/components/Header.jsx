@@ -6,6 +6,7 @@ import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { DateRange } from "react-date-range";
 import { format } from "date-fns";
+import { createSearchParams, useNavigate } from "react-router";
 
 export default function Header() {
   const [destination, setDestination] = useState("");
@@ -25,6 +26,8 @@ export default function Header() {
     },
   ]);
 
+  const navigate = useNavigate();
+
   //! dropdown options handler
   const handleOptions = (optionName, operation) => {
     setOptions((prevOptions) => {
@@ -34,6 +37,17 @@ export default function Header() {
           operation === "inc" ? prevOptions[optionName] + 1 : prevOptions[optionName] - 1,
       };
     });
+  };
+
+  //! search button handler
+  const handleSearch = () => {
+    const encodedParams = createSearchParams({
+      destination,
+      date: JSON.stringify(date),
+      options: JSON.stringify(options),
+    });
+
+    navigate({ pathname: "/hotels", search: encodedParams.toString() });
   };
 
   return (
@@ -91,7 +105,7 @@ export default function Header() {
         </div>
         {/* search button */}
         <div className="headerSearchItem">
-          <button className="headerSearchBtn">
+          <button onClick={handleSearch} className="headerSearchBtn">
             <HiSearch className="headerIcon" />
           </button>
         </div>
