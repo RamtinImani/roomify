@@ -6,10 +6,11 @@ import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { DateRange } from "react-date-range";
 import { format } from "date-fns";
-import { createSearchParams, useNavigate } from "react-router";
+import { createSearchParams, useNavigate, useSearchParams } from "react-router";
 
 export default function Header() {
-  const [destination, setDestination] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [destination, setDestination] = useState(searchParams.get("destination") || "");
   const [openOptions, setOpenOptions] = useState(false);
   const [options, setOptions] = useState({
     adult: 1,
@@ -46,7 +47,7 @@ export default function Header() {
       date: JSON.stringify(date),
       options: JSON.stringify(options),
     });
-
+    // Navigate and send search params to the destination address
     navigate({ pathname: "/hotels", search: encodedParams.toString() });
   };
 
