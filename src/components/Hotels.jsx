@@ -1,17 +1,9 @@
-import { Link, useSearchParams } from "react-router";
-import useFetch from "../hooks/useFetch";
+import { Link } from "react-router";
 import Loader from "./Loader";
+import { useHotels } from "../contexts/HotelsProvider";
 
 export default function Hotels() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const destination = searchParams.get("destination");
-  const room = JSON.parse(searchParams.get("options"))?.room;
-
-  //! fetch & filter hotels data based on query params
-  const { data: hotels, isLoading } = useFetch(
-    "http://localhost:5000/hotels",
-    `q=${destination || ""}&accommodates_gte=${room || 1}`
-  );
+  const { hotels, isLoading } = useHotels();
 
   if (isLoading) return <Loader />;
 
