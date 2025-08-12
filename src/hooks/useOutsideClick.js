@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-//! outside click custom hook
+//! Custom hook for external click
 export default function useOutsideClick(optionsRef, exceptionId, cb) {
   useEffect(() => {
     const handleOutsideClick = (event) => {

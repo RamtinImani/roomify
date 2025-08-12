@@ -29,7 +29,7 @@ export default function Header() {
 
   const navigate = useNavigate();
 
-  //! dropdown options handler
+  //! Dropdown options handler
   const handleOptions = (optionName, operation) => {
     setOptions((prevOptions) => {
       return {
@@ -40,7 +40,7 @@ export default function Header() {
     });
   };
 
-  //! search button handler
+  //! Hotel search button handler
   const handleSearch = () => {
     const encodedParams = createSearchParams({
       destination,
@@ -54,7 +54,7 @@ export default function Header() {
   return (
     <header className="header">
       <div className="headerSearch">
-        {/* search hotels */}
+        {/* Search for hotels */}
         <div className="headerSearchItem">
           <MdLocationOn className="headerIcon locationIcon" />
           <input
@@ -68,7 +68,7 @@ export default function Header() {
           />
           <span className="separator"></span>
         </div>
-        {/* date picker */}
+        {/* Hotel date selector */}
         <div className="headerSearchItem">
           <HiCalendar className="headerIcon dateIcon" />
           <div onClick={() => setOpenDate(!openDate)} className="dateDropDown">
@@ -89,7 +89,7 @@ export default function Header() {
           )}
           <span className="separator"></span>
         </div>
-        {/* hotel options */}
+        {/* Hotel options */}
         <div className="headerSearchItem">
           <div id="optionDropDown" onClick={() => setOpenOptions(!openOptions)}>
             {options.adult} Adult(s) - {options.children} Children - {options.room} Room(s)
@@ -104,7 +104,7 @@ export default function Header() {
           )}
           <span className="separator"></span>
         </div>
-        {/* search button */}
+        {/* Hotel search button */}
         <div className="headerSearchItem">
           <button onClick={handleSearch} className="headerSearchBtn">
             <HiSearch className="headerIcon" />

@@ -19,7 +19,7 @@ export default function HotelsProvider({ children }) {
   return <hotelsContext.Provider value={{ hotels, isLoading }}>{children}</hotelsContext.Provider>;
 }
 
-//! hotels context custom hook
+//! Custom hook for hotels Context
 export function useHotels() {
   return useContext(hotelsContext);
 }
