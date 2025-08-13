@@ -5,7 +5,7 @@ import { useSearchParams } from "react-router";
 import useGeoLocation from "../hooks/useGeoLocation";
 
 export default function Map() {
-  const { hotels, isLoading } = useHotels();
+  const { hotels } = useHotels();
   const [mapCenter, setMapCenter] = useState([35.68, 51.38]);
   //! Access to search params including latitude & longitude
   const [searchParams, setSearchParams] = useSearchParams();

@@ -1,14 +1,19 @@
 import { useParams } from "react-router";
-import useFetch from "../hooks/useFetch";
 import Loader from "./Loader";
+import { useHotels } from "../contexts/HotelsProvider";
+import { useEffect } from "react";
 
 export default function SingleHotel() {
   //! Access to hotel ID via web address
   const { id } = useParams();
-  //! Fetch single hotel data based on parameter ID
-  const { data: currentHotel, isLoading } = useFetch(`http://localhost:5000/hotels/${id}`);
+  const { getCurrentHotel, currentHotel, isLoadingCurrentHotel } = useHotels();
 
-  if (isLoading) return <Loader />;
+  //! Get current hotel data based on parameter ID
+  useEffect(() => {
+    getCurrentHotel(id);
+  }, [id]);
+
+  if (isLoadingCurrentHotel) return <Loader />;
 
   return (
     <div className="room">

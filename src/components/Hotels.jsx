@@ -3,9 +3,9 @@ import Loader from "./Loader";
 import { useHotels } from "../contexts/HotelsProvider";
 
 export default function Hotels() {
-  const { hotels, isLoading } = useHotels();
+  const { hotels, isLoadingHotels, currentHotel } = useHotels();
 
-  if (isLoading) return <Loader />;
+  if (isLoadingHotels) return <Loader />;
 
   return (
     <div className="searchList">
@@ -16,7 +16,7 @@ export default function Hotels() {
             to={`/hotels/${hotel.id}?lat=${hotel.latitude}&lng=${hotel.longitude}`}
             key={hotel.id}
           >
-            <div className="searchItem">
+            <div className={`searchItem ${hotel.id === currentHotel?.id ? "current-hotel" : ""}`}>
               <img src={hotel.thumbnail_url} alt={hotel.name} />
 
               <div className="searchItemDesc">
