@@ -7,6 +7,7 @@ import AppLayout from "./components/AppLayout";
 import Hotels from "./components/Hotels";
 import SingleHotel from "./components/SingleHotel";
 import HotelsProvider from "./contexts/HotelsProvider";
+import BookmarksLayout from "./components/BookmarksLayout";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
             <Route index element={<Hotels />} />
             <Route path=":id" element={<SingleHotel />} />
           </Route>
+          <Route path="/bookmarks" element={<BookmarksLayout />} />
         </Routes>
       </HotelsProvider>
     </>

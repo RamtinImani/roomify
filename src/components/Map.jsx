@@ -1,11 +1,9 @@
-import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
-import { useHotels } from "../contexts/HotelsProvider";
+import { MapContainer, Marker, Popup, TileLayer, useMap, useMapEvent } from "react-leaflet";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 import useGeoLocation from "../hooks/useGeoLocation";
 
-export default function Map() {
-  const { hotels } = useHotels();
+export default function Map({ markersLocation = [] }) {
   const [mapCenter, setMapCenter] = useState([35.68, 51.38]);
   //! Access to search params including latitude & longitude
   const [searchParams, setSearchParams] = useSearchParams();
@@ -39,10 +37,12 @@ export default function Map() {
         <button onClick={getUserLocation} className="getLocation">
           {isLoadingUserLocation ? "Loading..." : "Use Your Location"}
         </button>
+        {/* Map click detection */}
+        <MapClickDetection />
         {/* Marking hotels on the map */}
-        {hotels.map((hotel) => (
-          <Marker key={hotel.id} position={[hotel.latitude, hotel.longitude]}>
-            <Popup>{hotel.host_location}</Popup>
+        {markersLocation.map((location) => (
+          <Marker key={location.id} position={[location.latitude, location.longitude]}>
+            <Popup>{location.host_location}</Popup>
           </Marker>
         ))}
       </MapContainer>
@@ -50,8 +50,20 @@ export default function Map() {
   );
 }
 
+//! Change the map center
 function ChangeMapCenter({ position }) {
   const map = useMap();
   map.setView(position);
+  return null;
+}
+
+//! Navigate the user to the bookmarks page by clicking on the map
+function MapClickDetection() {
+  const navigate = useNavigate();
+  useMapEvent({
+    click: (e) => {
+      navigate(`/bookmarks/?lat=${e.latlng.lat}&lng=${e.latlng.lng}`);
+    },
+  });
   return null;
 }
