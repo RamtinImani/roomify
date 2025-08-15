@@ -2,13 +2,12 @@ import { MapContainer, Marker, Popup, TileLayer, useMap, useMapEvent } from "rea
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import useGeoLocation from "../hooks/useGeoLocation";
+import useUrlLocation from "../hooks/useUrlLocation";
 
 export default function Map({ markersLocation = [] }) {
   const [mapCenter, setMapCenter] = useState([35.68, 51.38]);
   //! Access to search params including latitude & longitude
-  const [searchParams, setSearchParams] = useSearchParams();
-  const lat = searchParams.get("lat");
-  const lng = searchParams.get("lng");
+  const [lat, lng] = useUrlLocation();
 
   //! Get user location
   const { isLoading: isLoadingUserLocation, userLocation, getUserLocation } = useGeoLocation();
