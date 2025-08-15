@@ -1247,5 +1247,24 @@
       ]
     }
   ],
-  "bookmarks": []
+  "bookmarks": [
+    {
+      "cityName": "Tehran",
+      "country": "Iran (Islamic Republic of)",
+      "countryCode": "IR",
+      "latitude": "35.68174153843555",
+      "longitude": "51.38992309570313",
+      "host_location": "Tehran Iran (Islamic Republic of)",
+      "id": 1
+    },
+    {
+      "cityName": "Karaj",
+      "country": "Iran (Islamic Republic of)",
+      "countryCode": "IR",
+      "latitude": "35.808413831110386",
+      "longitude": "50.9710693359375",
+      "host_location": "Karaj Iran (Islamic Republic of)",
+      "id": 2
+    }
+  ]
 }
