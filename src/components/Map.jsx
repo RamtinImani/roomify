@@ -61,8 +61,8 @@ function ChangeMapCenter({ position }) {
 function MapClickDetection() {
   const navigate = useNavigate();
   useMapEvent({
-    click: (e) => {
-      navigate(`/bookmarks/?lat=${e.latlng.lat}&lng=${e.latlng.lng}`);
+    click: (event) => {
+      navigate(`/bookmarks/add?lat=${event.latlng.lat}&lng=${event.latlng.lng}`);
     },
   });
   return null;
