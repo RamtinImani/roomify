@@ -334,7 +334,7 @@
 
 /* form */
 
-.form .formControl {
+.formControl {
   margin-bottom: 1rem;
   position: relative;
 }
@@ -375,7 +375,7 @@
 .formControl .flag {
   position: absolute;
   right: 1rem;
-  top: 50%;
+  top: 55%;
 }
 
 a.active {
