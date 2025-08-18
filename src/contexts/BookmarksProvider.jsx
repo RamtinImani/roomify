@@ -10,7 +10,7 @@ export default function BookmarksProvider({ children }) {
   const [bookmarks, setBookmarks] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  //! fetch bookmarks data
+  //! Fetch bookmarks data
   useEffect(() => {
     async function fetchBookmarks() {
       try {
@@ -27,7 +27,7 @@ export default function BookmarksProvider({ children }) {
     fetchBookmarks();
   }, []);
 
-  //! Fetch single Bookmark data based on parameter ID
+  //! Fetch single bookmark data based on parameter ID
   async function getCurrentBookmark(id) {
     try {
       setIsLoading(true);
@@ -40,13 +40,28 @@ export default function BookmarksProvider({ children }) {
     }
   }
 
-  //! Create New Bookmark
+  //! Create new bookmark
   async function createNewBookmark(newBookmark) {
     try {
       setIsLoading(true);
       const { data } = await axios.post(`${BASE_URL}/bookmarks`, newBookmark);
       setBookmarks((prevBookmarks) => [...prevBookmarks, data]);
       setCurrentBookmark(data);
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  //! Delete bookmark based on bookmark ID
+  async function deleteBookmark(bookmarkId) {
+    try {
+      setIsLoading(true);
+      await axios.delete(`${BASE_URL}/bookmarks/${bookmarkId}`);
+      setBookmarks((prevBookmarks) =>
+        prevBookmarks.filter((bookmark) => bookmark.id !== bookmarkId)
+      );
     } catch (error) {
       toast.error(error.message);
     } finally {
@@ -62,6 +77,7 @@ export default function BookmarksProvider({ children }) {
         isLoading,
         getCurrentBookmark,
         createNewBookmark,
+        deleteBookmark,
       }}
     >
       {children}

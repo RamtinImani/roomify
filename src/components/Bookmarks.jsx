@@ -5,11 +5,17 @@ import { HiTrash } from "react-icons/hi";
 import ReactCountryFlag from "react-country-flag";
 
 export default function Bookmarks() {
-  const { bookmarks, isLoading, currentBookmark } = useBookmarks();
+  const { bookmarks, isLoading, currentBookmark, deleteBookmark } = useBookmarks();
+
+  //! Delete Bookmark Handler
+  const handleDeleteBookmark = async (event, bookmarkId) => {
+    event.preventDefault();
+    await deleteBookmark(bookmarkId);
+  };
 
   if (isLoading) return <Loader />;
 
-  if (!bookmarks.length) return <h2>You haven't bookmarked any places yet!📌</h2>;
+  if (!bookmarks.length) return <h3>You haven't bookmarked any places yet!📌</h3>;
 
   return (
     <div>
@@ -31,7 +37,7 @@ export default function Bookmarks() {
                   &nbsp; <strong>{bookmark.cityName}</strong>
                   &nbsp; <span>{bookmark.country}</span>
                 </div>
-                <button>
+                <button onClick={(event) => handleDeleteBookmark(event, bookmark.id)}>
                   <HiTrash className="trash" />
                 </button>
               </div>

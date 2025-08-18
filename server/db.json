@@ -49,7 +49,12 @@
       "host_neighbourhood": null,
       "host_listings_count": 1,
       "host_total_listings_count": 1,
-      "host_verifications": ["email", "phone", "facebook", "reviews"],
+      "host_verifications": [
+        "email",
+        "phone",
+        "facebook",
+        "reviews"
+      ],
       "street": "Amsterdam, Noord-Holland 1054, Netherlands",
       "neighbourhood": null,
       "neighbourhood_cleansed": "De Baarsjes - Oud-West",
@@ -70,7 +75,14 @@
       "bedrooms": 1,
       "beds": 1,
       "bed_type": "Real Bed",
-      "amenities": ["Internet", "Wireless Internet", "Kitchen", "Heating", "Washer", "Essentials"],
+      "amenities": [
+        "Internet",
+        "Wireless Internet",
+        "Kitchen",
+        "Heating",
+        "Washer",
+        "Essentials"
+      ],
       "square_feet": null,
       "price": 50,
       "weekly_price": null,
@@ -107,7 +119,9 @@
         "lon": 2.35,
         "lat": 48.86
       },
-      "features": ["Host Has Profile Pic"]
+      "features": [
+        "Host Has Profile Pic"
+      ]
     },
     {
       "id": "9192415",
@@ -158,7 +172,13 @@
       "host_neighbourhood": "Oud-West",
       "host_listings_count": 1,
       "host_total_listings_count": 1,
-      "host_verifications": ["email", "phone", "reviews", "jumio", "government_id"],
+      "host_verifications": [
+        "email",
+        "phone",
+        "reviews",
+        "jumio",
+        "government_id"
+      ],
       "street": "Oud-West, Amsterdam, Noord-Holland 1054 HP, Netherlands",
       "neighbourhood": "Oud-West",
       "neighbourhood_cleansed": "De Baarsjes - Oud-West",
@@ -292,7 +312,11 @@
       "host_neighbourhood": "Oud-West",
       "host_listings_count": 3,
       "host_total_listings_count": 3,
-      "host_verifications": ["email", "phone", "reviews"],
+      "host_verifications": [
+        "email",
+        "phone",
+        "reviews"
+      ],
       "street": "Oud-West, Amsterdam, North Holland 1054, Netherlands",
       "neighbourhood": "Oud-West",
       "neighbourhood_cleansed": "De Baarsjes - Oud-West",
@@ -361,7 +385,10 @@
         "lon": 4.875639539930118,
         "lat": 52.36456756846072
       },
-      "features": ["Host Has Profile Pic", "Is Location Exact"]
+      "features": [
+        "Host Has Profile Pic",
+        "Is Location Exact"
+      ]
     },
     {
       "id": "13153299",
@@ -498,7 +525,11 @@
         "lon": 4.8740486118580595,
         "lat": 52.36464636933365
       },
-      "features": ["Host Has Profile Pic", "Host Identity Verified", "Is Location Exact"]
+      "features": [
+        "Host Has Profile Pic",
+        "Host Identity Verified",
+        "Is Location Exact"
+      ]
     },
     {
       "id": "277011",
@@ -549,7 +580,13 @@
       "host_neighbourhood": "Oud-West",
       "host_listings_count": 1,
       "host_total_listings_count": 1,
-      "host_verifications": ["email", "phone", "facebook", "reviews", "work_email"],
+      "host_verifications": [
+        "email",
+        "phone",
+        "facebook",
+        "reviews",
+        "work_email"
+      ],
       "street": "Oud-West, Amsterdam, North Holland 1054, Netherlands",
       "neighbourhood": "Oud-West",
       "neighbourhood_cleansed": "De Baarsjes - Oud-West",
@@ -617,7 +654,11 @@
         "lon": 4.859091947726598,
         "lat": 52.358295084395394
       },
-      "features": ["Host Has Profile Pic", "Is Location Exact", "Instant Bookable"]
+      "features": [
+        "Host Has Profile Pic",
+        "Is Location Exact",
+        "Instant Bookable"
+      ]
     },
     {
       "id": "13531067",
@@ -668,7 +709,10 @@
       "host_neighbourhood": null,
       "host_listings_count": 1,
       "host_total_listings_count": 1,
-      "host_verifications": ["email", "reviews"],
+      "host_verifications": [
+        "email",
+        "reviews"
+      ],
       "street": "Amsterdam, North Holland, Netherlands",
       "neighbourhood": null,
       "neighbourhood_cleansed": "De Baarsjes - Oud-West",
@@ -738,7 +782,9 @@
         "lon": 4.865594943841575,
         "lat": 52.36667871194905
       },
-      "features": ["Host Has Profile Pic"]
+      "features": [
+        "Host Has Profile Pic"
+      ]
     },
     {
       "id": "13465532",
@@ -789,7 +835,13 @@
       "host_neighbourhood": "Oud-West",
       "host_listings_count": 1,
       "host_total_listings_count": 1,
-      "host_verifications": ["email", "phone", "reviews", "jumio", "government_id"],
+      "host_verifications": [
+        "email",
+        "phone",
+        "reviews",
+        "jumio",
+        "government_id"
+      ],
       "street": "Oud-West, Amsterdam, Noord-Holland 1054 DM, Netherlands",
       "neighbourhood": "Oud-West",
       "neighbourhood_cleansed": "De Baarsjes - Oud-West",
@@ -859,7 +911,11 @@
         "lon": 4.871988086041219,
         "lat": 52.36375757335638
       },
-      "features": ["Host Has Profile Pic", "Host Identity Verified", "Is Location Exact"]
+      "features": [
+        "Host Has Profile Pic",
+        "Host Identity Verified",
+        "Is Location Exact"
+      ]
     },
     {
       "id": "13760586",
@@ -910,7 +966,11 @@
       "host_neighbourhood": null,
       "host_listings_count": 0,
       "host_total_listings_count": 0,
-      "host_verifications": ["email", "phone", "reviews"],
+      "host_verifications": [
+        "email",
+        "phone",
+        "reviews"
+      ],
       "street": "Amsterdam, NH 1056, Netherlands",
       "neighbourhood": null,
       "neighbourhood_cleansed": "De Baarsjes - Oud-West",
@@ -984,7 +1044,9 @@
         "lon": 4.853345068114508,
         "lat": 52.37080138742488
       },
-      "features": ["Host Has Profile Pic"]
+      "features": [
+        "Host Has Profile Pic"
+      ]
     },
     {
       "id": "7890890",
@@ -1035,7 +1097,12 @@
       "host_neighbourhood": "Oud-West",
       "host_listings_count": 1,
       "host_total_listings_count": 1,
-      "host_verifications": ["email", "phone", "reviews", "jumio"],
+      "host_verifications": [
+        "email",
+        "phone",
+        "reviews",
+        "jumio"
+      ],
       "street": "Oud-West, Amsterdam, Noord-Holland 1054, Netherlands",
       "neighbourhood": "Oud-West",
       "neighbourhood_cleansed": "De Baarsjes - Oud-West",
@@ -1114,7 +1181,11 @@
         "lon": 4.876026104903436,
         "lat": 52.3651869694861
       },
-      "features": ["Host Has Profile Pic", "Host Identity Verified", "Is Location Exact"]
+      "features": [
+        "Host Has Profile Pic",
+        "Host Identity Verified",
+        "Is Location Exact"
+      ]
     },
     {
       "id": "9690677",
@@ -1165,7 +1236,12 @@
       "host_neighbourhood": "Oud-West",
       "host_listings_count": 2,
       "host_total_listings_count": 2,
-      "host_verifications": ["email", "phone", "reviews", "jumio"],
+      "host_verifications": [
+        "email",
+        "phone",
+        "reviews",
+        "jumio"
+      ],
       "street": "Oud-West, Amsterdam, Noord-Holland 1057, Netherlands",
       "neighbourhood": "Oud-West",
       "neighbourhood_cleansed": "De Baarsjes - Oud-West",
@@ -1249,22 +1325,85 @@
   ],
   "bookmarks": [
     {
-      "id": "da60",
+      "id": "f649",
       "cityName": "Tehran",
       "country": "Iran (Islamic Republic of)",
       "countryCode": "IR",
-      "latitude": "35.68837918161046",
-      "longitude": "51.388669882304235",
+      "latitude": "35.68768018521101",
+      "longitude": "51.38975143432618",
       "host_location": "Tehran Iran (Islamic Republic of)"
     },
     {
-      "id": "0dbe",
+      "id": "a283",
+      "cityName": "Eslamshahr",
+      "country": "Iran (Islamic Republic of)",
+      "countryCode": "IR",
+      "latitude": "35.54445015154357",
+      "longitude": "51.21688842773438",
+      "host_location": "Eslamshahr Iran (Islamic Republic of)"
+    },
+    {
+      "id": "b044",
       "cityName": "Karaj",
       "country": "Iran (Islamic Republic of)",
       "countryCode": "IR",
-      "latitude": "35.81320347046262",
-      "longitude": "50.98592398921084",
+      "latitude": "35.81983184013388",
+      "longitude": "50.9930419921875",
       "host_location": "Karaj Iran (Islamic Republic of)"
+    },
+    {
+      "id": "e9c8",
+      "cityName": "Tehran",
+      "country": "Iran (Islamic Republic of)",
+      "countryCode": "IR",
+      "latitude": "35.69351124944417",
+      "longitude": "51.25431060791016",
+      "host_location": "Tehran Iran (Islamic Republic of)"
+    },
+    {
+      "id": "12c5",
+      "cityName": "Tehran",
+      "country": "Iran (Islamic Republic of)",
+      "countryCode": "IR",
+      "latitude": "35.745370661796464",
+      "longitude": "51.21551513671875",
+      "host_location": "Tehran Iran (Islamic Republic of)"
+    },
+    {
+      "id": "76ce",
+      "cityName": "Fasham",
+      "country": "Iran (Islamic Republic of)",
+      "countryCode": "IR",
+      "latitude": "35.80428240224732",
+      "longitude": "51.44210815429688",
+      "host_location": "Fasham Iran (Islamic Republic of)"
+    },
+    {
+      "id": "ab85",
+      "cityName": "Rasht",
+      "country": "Iran (Islamic Republic of)",
+      "countryCode": "IR",
+      "latitude": "37.274487259388465",
+      "longitude": "49.58747863769532",
+      "host_location": "Rasht Iran (Islamic Republic of)"
+    },
+    {
+      "id": "b366",
+      "cityName": "Lahijan",
+      "country": "Iran (Islamic Republic of)",
+      "countryCode": "IR",
+      "latitude": "37.20349459554337",
+      "longitude": "50.009078979492195",
+      "host_location": "Lahijan Iran (Islamic Republic of)"
+    },
+    {
+      "id": "e6ed",
+      "cityName": "Langarud",
+      "country": "Iran (Islamic Republic of)",
+      "countryCode": "IR",
+      "latitude": "37.193084038919594",
+      "longitude": "50.15327453613282",
+      "host_location": "Langarud Iran (Islamic Republic of)"
     }
   ]
 }
