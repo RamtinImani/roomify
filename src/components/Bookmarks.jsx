@@ -5,9 +5,9 @@ import { HiTrash } from "react-icons/hi";
 import ReactCountryFlag from "react-country-flag";
 
 export default function Bookmarks() {
-  const { bookmarks, isLoadingBookmarks, currentBookmark } = useBookmarks();
+  const { bookmarks, isLoading, currentBookmark } = useBookmarks();
 
-  if (isLoadingBookmarks) return <Loader />;
+  if (isLoading) return <Loader />;
 
   if (!bookmarks.length) return <h2>You haven't bookmarked any places yet!📌</h2>;
 

@@ -1,28 +1,56 @@
 import axios from "axios";
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import useFetch from "../hooks/useFetch";
 
 const bookmarksContext = createContext();
 const BASE_URL = "http://localhost:5000";
 
 export default function BookmarksProvider({ children }) {
   const [currentBookmark, setCurrentBookmark] = useState({});
-  const [isLoadingCurrentBookmark, setIsLoadingCurrentBookmark] = useState(false);
+  const [bookmarks, setBookmarks] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
 
   //! fetch bookmarks data
-  const { data: bookmarks, isLoading: isLoadingBookmarks } = useFetch(`${BASE_URL}/bookmarks`);
+  useEffect(() => {
+    async function fetchBookmarks() {
+      try {
+        setIsLoading(true);
+        const { data } = await axios.get(`${BASE_URL}/bookmarks`);
+        setBookmarks(data);
+      } catch (error) {
+        setBookmarks([]);
+        toast.error(error.message);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchBookmarks();
+  }, []);
 
   //! Fetch single Bookmark data based on parameter ID
   async function getCurrentBookmark(id) {
     try {
-      setIsLoadingCurrentBookmark(true);
+      setIsLoading(true);
       const { data } = await axios.get(`${BASE_URL}/bookmarks/${id}`);
       setCurrentBookmark(data);
     } catch (error) {
       toast.error(error.message);
     } finally {
-      setIsLoadingCurrentBookmark(false);
+      setIsLoading(false);
+    }
+  }
+
+  //! Create New Bookmark
+  async function createNewBookmark(newBookmark) {
+    try {
+      setIsLoading(true);
+      const { data } = await axios.post(`${BASE_URL}/bookmarks`, newBookmark);
+      setBookmarks((prevBookmarks) => [...prevBookmarks, data]);
+      setCurrentBookmark(data);
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setIsLoading(false);
     }
   }
 
@@ -30,10 +58,10 @@ export default function BookmarksProvider({ children }) {
     <bookmarksContext.Provider
       value={{
         bookmarks,
-        isLoadingBookmarks,
-        getCurrentBookmark,
         currentBookmark,
-        isLoadingCurrentBookmark,
+        isLoading,
+        getCurrentBookmark,
+        createNewBookmark,
       }}
     >
       {children}

@@ -6,14 +6,14 @@ import ReactCountryFlag from "react-country-flag";
 
 export default function SingleBookmark() {
   const { id } = useParams();
-  const { getCurrentBookmark, currentBookmark, isLoadingCurrentBookmark } = useBookmarks();
+  const { getCurrentBookmark, currentBookmark, isLoading } = useBookmarks();
   const navigate = useNavigate();
 
   useEffect(() => {
     getCurrentBookmark(id);
   }, [id]);
 
-  if (isLoadingCurrentBookmark) return <Loader />;
+  if (isLoading) return <Loader />;
 
   return (
     <div>

@@ -5,6 +5,7 @@ import axios from "axios";
 import Loader from "./Loader";
 import toast from "react-hot-toast";
 import ReactCountryFlag from "react-country-flag";
+import { useBookmarks } from "../contexts/BookmarksProvider";
 
 //!  Free Client-Side Reverse Geocode to City API
 const BASE_GEOCODING_URL = "https://api.bigdatacloud.net/data/reverse-geocode-client";
@@ -16,6 +17,7 @@ export default function AddNewBookmark() {
   const [country, setCountry] = useState("");
   const [countryCode, setCountryCode] = useState("");
   const [isLoadingGeoCoding, setIsLoadingGeoCoding] = useState(false);
+  const { createNewBookmark } = useBookmarks();
 
   //! Fetch location data and converts user’s current latitude and longitude into structured locality data
   useEffect(() => {
@@ -25,7 +27,6 @@ export default function AddNewBookmark() {
       try {
         setIsLoadingGeoCoding(true);
         const { data } = await axios.get(`${BASE_GEOCODING_URL}?latitude=${lat}&longitude=${lng}`);
-        console.log(data);
 
         if (!data.countryCode)
           throw new Error("This location is not a city! Please click somewhere else.");
@@ -43,8 +44,21 @@ export default function AddNewBookmark() {
   }, [lat, lng]);
 
   //! Add a new bookmark handler
-  const handleAddNewBookmark = (event) => {
+  const handleAddNewBookmark = async (event) => {
     event.preventDefault();
+    if (!cityName || !country) return;
+
+    const newBookmark = {
+      cityName,
+      country,
+      countryCode,
+      latitude: lat,
+      longitude: lng,
+      host_location: `${cityName} ${country}`,
+    };
+
+    await createNewBookmark(newBookmark);
+    navigate("/bookmarks");
   };
 
   if (isLoadingGeoCoding) return <Loader />;
