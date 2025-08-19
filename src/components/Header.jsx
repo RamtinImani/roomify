@@ -1,12 +1,12 @@
 import { useRef, useState } from "react";
-import { HiCalendar, HiMinus, HiPlus, HiSearch } from "react-icons/hi";
+import { HiBookmark, HiCalendar, HiMinus, HiPlus, HiSearch } from "react-icons/hi";
 import { MdLocationOn } from "react-icons/md";
 import useOutsideClick from "../hooks/useOutsideClick";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { DateRange } from "react-date-range";
 import { format } from "date-fns";
-import { createSearchParams, useNavigate, useSearchParams } from "react-router";
+import { createSearchParams, Link, useNavigate, useSearchParams } from "react-router";
 
 export default function Header() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -109,6 +109,14 @@ export default function Header() {
           <button onClick={handleSearch} className="headerSearchBtn">
             <HiSearch className="headerIcon" />
           </button>
+        </div>
+        {/* Hotel bookmarks button */}
+        <div className="headerSearchItem">
+          <Link to="/bookmarks">
+            <button className="headerSearchBtn">
+              <HiBookmark className="headerIcon" />
+            </button>
+          </Link>
         </div>
       </div>
     </header>
