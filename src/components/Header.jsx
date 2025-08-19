@@ -1,12 +1,13 @@
 import { useRef, useState } from "react";
-import { HiBookmark, HiCalendar, HiMinus, HiPlus, HiSearch } from "react-icons/hi";
-import { MdLocationOn } from "react-icons/md";
+import { HiBookmark, HiCalendar, HiMinus, HiPlus, HiSearch, HiUser } from "react-icons/hi";
+import { MdLocationOn, MdLogout } from "react-icons/md";
 import useOutsideClick from "../hooks/useOutsideClick";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { DateRange } from "react-date-range";
 import { format } from "date-fns";
 import { createSearchParams, Link, useNavigate, useSearchParams } from "react-router";
+import { useAuth } from "../contexts/AuthProvider";
 
 export default function Header() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -118,6 +119,10 @@ export default function Header() {
             </button>
           </Link>
         </div>
+        {/* User Profile button */}
+        <div className="headerSearchItem">
+          <UserAuthentication />
+        </div>
       </div>
     </header>
   );
@@ -160,6 +165,35 @@ function GuestOptionItem({ type, options, minLimit, handleOptions }) {
           <HiPlus className="icon" />
         </button>
       </div>
+    </div>
+  );
+}
+
+export function UserAuthentication() {
+  const { user, isAuthenticated, logoutUser } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogoutUser = () => {
+    logoutUser();
+    navigate("/");
+  };
+
+  return (
+    <div>
+      {isAuthenticated ? (
+        <div className="userProfile">
+          <span>{user.userName}</span>
+          <button onClick={handleLogoutUser} className="headerSearchBtn">
+            <MdLogout className="headerIcon" />
+          </button>
+        </div>
+      ) : (
+        <Link to="/login">
+          <button className="headerSearchBtn">
+            <HiUser className="headerIcon" />
+          </button>
+        </Link>
+      )}
     </div>
   );
 }

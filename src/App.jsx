@@ -12,28 +12,33 @@ import Bookmarks from "./components/Bookmarks";
 import SingleBookmark from "./components/SingleBookmark";
 import AddNewBookmark from "./components/AddNewBookmark";
 import BookmarksProvider from "./contexts/BookmarksProvider";
+import Login from "./components/Login";
+import AuthProvider from "./contexts/AuthProvider";
 
 function App() {
   return (
     <>
-      <BookmarksProvider>
-        <HotelsProvider>
-          <Toaster />
-          <Header />
-          <Routes>
-            <Route path="/" element={<LocationsList />} />
-            <Route path="/hotels" element={<AppLayout />}>
-              <Route index element={<Hotels />} />
-              <Route path=":id" element={<SingleHotel />} />
-            </Route>
-            <Route path="/bookmarks" element={<BookmarksLayout />}>
-              <Route index element={<Bookmarks />} />
-              <Route path=":id" element={<SingleBookmark />} />
-              <Route path="add" element={<AddNewBookmark />} />
-            </Route>
-          </Routes>
-        </HotelsProvider>
-      </BookmarksProvider>
+      <AuthProvider>
+        <BookmarksProvider>
+          <HotelsProvider>
+            <Toaster />
+            <Header />
+            <Routes>
+              <Route path="/" element={<LocationsList />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/hotels" element={<AppLayout />}>
+                <Route index element={<Hotels />} />
+                <Route path=":id" element={<SingleHotel />} />
+              </Route>
+              <Route path="/bookmarks" element={<BookmarksLayout />}>
+                <Route index element={<Bookmarks />} />
+                <Route path=":id" element={<SingleBookmark />} />
+                <Route path="add" element={<AddNewBookmark />} />
+              </Route>
+            </Routes>
+          </HotelsProvider>
+        </BookmarksProvider>
+      </AuthProvider>
     </>
   );
 }

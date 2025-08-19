@@ -134,6 +134,12 @@
   border-radius: 1rem;
 }
 
+.userProfile {
+  display: flex;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+
 /*  location list */
 .nearbyLocation {
   max-width: 1280px;
