@@ -69,6 +69,9 @@ export default function BookmarksProvider({ children }) {
 
   //! Fetch single bookmark data based on parameter ID
   async function getCurrentBookmark(id) {
+    //! Prevent reloading of current bookmark
+    if (Number(id) === currentBookmark?.id) return;
+
     try {
       dispatch({ type: "loading" });
       const { data } = await axios.get(`${BASE_URL}/bookmarks/${id}`);
