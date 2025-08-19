@@ -1325,85 +1325,31 @@
   ],
   "bookmarks": [
     {
-      "id": "f649",
+      "id": "8036",
       "cityName": "Tehran",
       "country": "Iran (Islamic Republic of)",
       "countryCode": "IR",
-      "latitude": "35.68768018521101",
-      "longitude": "51.38975143432618",
+      "latitude": "35.685589326862",
+      "longitude": "51.38580322265625",
       "host_location": "Tehran Iran (Islamic Republic of)"
     },
     {
-      "id": "a283",
-      "cityName": "Eslamshahr",
-      "country": "Iran (Islamic Republic of)",
-      "countryCode": "IR",
-      "latitude": "35.54445015154357",
-      "longitude": "51.21688842773438",
-      "host_location": "Eslamshahr Iran (Islamic Republic of)"
-    },
-    {
-      "id": "b044",
-      "cityName": "Karaj",
-      "country": "Iran (Islamic Republic of)",
-      "countryCode": "IR",
-      "latitude": "35.81983184013388",
-      "longitude": "50.9930419921875",
-      "host_location": "Karaj Iran (Islamic Republic of)"
-    },
-    {
-      "id": "e9c8",
+      "id": "37d7",
       "cityName": "Tehran",
       "country": "Iran (Islamic Republic of)",
       "countryCode": "IR",
-      "latitude": "35.69351124944417",
-      "longitude": "51.25431060791016",
+      "latitude": "35.70259375330213",
+      "longitude": "51.39816284179688",
       "host_location": "Tehran Iran (Islamic Republic of)"
     },
     {
-      "id": "12c5",
+      "id": "a210",
       "cityName": "Tehran",
       "country": "Iran (Islamic Republic of)",
       "countryCode": "IR",
-      "latitude": "35.745370661796464",
-      "longitude": "51.21551513671875",
+      "latitude": "35.7215490511186",
+      "longitude": "51.37275695800782",
       "host_location": "Tehran Iran (Islamic Republic of)"
-    },
-    {
-      "id": "76ce",
-      "cityName": "Fasham",
-      "country": "Iran (Islamic Republic of)",
-      "countryCode": "IR",
-      "latitude": "35.80428240224732",
-      "longitude": "51.44210815429688",
-      "host_location": "Fasham Iran (Islamic Republic of)"
-    },
-    {
-      "id": "ab85",
-      "cityName": "Rasht",
-      "country": "Iran (Islamic Republic of)",
-      "countryCode": "IR",
-      "latitude": "37.274487259388465",
-      "longitude": "49.58747863769532",
-      "host_location": "Rasht Iran (Islamic Republic of)"
-    },
-    {
-      "id": "b366",
-      "cityName": "Lahijan",
-      "country": "Iran (Islamic Republic of)",
-      "countryCode": "IR",
-      "latitude": "37.20349459554337",
-      "longitude": "50.009078979492195",
-      "host_location": "Lahijan Iran (Islamic Republic of)"
-    },
-    {
-      "id": "e6ed",
-      "cityName": "Langarud",
-      "country": "Iran (Islamic Republic of)",
-      "countryCode": "IR",
-      "latitude": "37.193084038919594",
-      "longitude": "50.15327453613282",
-      "host_location": "Langarud Iran (Islamic Republic of)"
     }
   ]
 }
