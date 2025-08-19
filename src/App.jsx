@@ -14,6 +14,7 @@ import AddNewBookmark from "./components/AddNewBookmark";
 import BookmarksProvider from "./contexts/BookmarksProvider";
 import Login from "./components/Login";
 import AuthProvider from "./contexts/AuthProvider";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
@@ -30,7 +31,14 @@ function App() {
                 <Route index element={<Hotels />} />
                 <Route path=":id" element={<SingleHotel />} />
               </Route>
-              <Route path="/bookmarks" element={<BookmarksLayout />}>
+              <Route
+                path="/bookmarks"
+                element={
+                  <ProtectedRoute>
+                    <BookmarksLayout />
+                  </ProtectedRoute>
+                }
+              >
                 <Route index element={<Bookmarks />} />
                 <Route path=":id" element={<SingleBookmark />} />
                 <Route path="add" element={<AddNewBookmark />} />
