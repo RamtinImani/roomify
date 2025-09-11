@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import useGeoLocation from "../hooks/useGeoLocation";
 import useUrlLocation from "../hooks/useUrlLocation";
+import { HiMapPin } from "react-icons/hi2";
 
 export default function Map({ markersLocation = [] }) {
   const [mapCenter, setMapCenter] = useState([35.68, 51.38]);
@@ -34,7 +35,7 @@ export default function Map({ markersLocation = [] }) {
         <ChangeMapCenter position={mapCenter} />
         {/* User location button */}
         <button onClick={getUserLocation} className="getLocation">
-          {isLoadingUserLocation ? "Loading..." : "Use Your Location"}
+          {isLoadingUserLocation ? "Loading" : <HiMapPin />}
         </button>
         {/* Map click detection */}
         <MapClickDetection />

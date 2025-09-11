@@ -70,7 +70,7 @@
   position: absolute;
   top: 2rem;
   width: 220px;
-  z-index: 1000;
+  z-index: 1001;
 }
 
 .guestOptionItem {
@@ -351,10 +351,15 @@
 }
 
 .formControl input {
-  border: 1px solid var(--text-400);
-  padding: 0.5rem;
-  border-radius: 0.5rem;
   width: 100%;
+  padding: 0.5rem;
+  border: 2px solid var(--text-300);
+  border-radius: 0.5rem;
+  transition: border 0.2s;
+}
+
+.formControl input:focus {
+  border: 2px solid var(--primary-600);
 }
 
 .buttons {
@@ -392,7 +397,7 @@ a.active {
 .loginContainer {
   margin: 2rem auto;
   max-width: 25rem;
-  border: 1px solid var(--text-300);
+  border: 2px solid var(--text-300);
   padding: 1rem;
   border-radius: 1rem;
 }

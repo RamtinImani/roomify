@@ -45,7 +45,7 @@ export default function Login() {
               id="password"
             />
           </div>
-          <div className="buttons">
+          <div>
             <button type="submit" className="btn btn--primary">
               Login
             </button>
