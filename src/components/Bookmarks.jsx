@@ -19,7 +19,7 @@ export default function Bookmarks() {
 
   return (
     <div>
-      <h2>Bookmarks List</h2>
+      <h2>My Bookmarks</h2>
       <div className="bookmarkList">
         {bookmarks.map((bookmark) => {
           return (

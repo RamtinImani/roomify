@@ -9,7 +9,7 @@ export default function Hotels() {
 
   return (
     <div className="searchList">
-      <h2>Search Results ({hotels.length})</h2>
+      <h2>{hotels.length} Rooms Found for You</h2>
       {hotels.map((hotel) => {
         return (
           <Link

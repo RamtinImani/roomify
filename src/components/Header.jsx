@@ -65,7 +65,7 @@ export default function Header() {
             className="headerSearchInput"
             id="destination"
             name="destination"
-            placeholder="Where to go?"
+            placeholder="Where to stay?"
           />
           <span className="separator"></span>
         </div>
