@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { HiBookmark, HiCalendar, HiMinus, HiPlus, HiSearch, HiUser } from "react-icons/hi";
+import { HiBookmark, HiCalendar, HiHome, HiMinus, HiPlus, HiSearch, HiUser } from "react-icons/hi";
 import { MdLocationOn, MdLogout } from "react-icons/md";
 import useOutsideClick from "../hooks/useOutsideClick";
 import "react-date-range/dist/styles.css";
@@ -55,6 +55,14 @@ export default function Header() {
   return (
     <header className="header">
       <div className="headerSearch">
+        {/* Hotel bookmarks button */}
+        <div className="headerSearchItem">
+          <Link to="/">
+            <button className="headerSearchBtn">
+              <HiHome className="headerIcon" />
+            </button>
+          </Link>
+        </div>
         {/* Search for hotels */}
         <div className="headerSearchItem">
           <MdLocationOn className="headerIcon locationIcon" />
