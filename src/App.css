@@ -6,11 +6,13 @@
   margin: 0 auto;
   padding: 2rem;
 }
+
+/* ===== HEADER(Navbar) ===== */
 .header {
   display: flex;
   justify-content: center;
 }
-.headerSearch {
+.navbar {
   display: flex;
   width: 100%;
   max-width: 1024px;
@@ -21,88 +23,84 @@
   border-radius: 1.6rem;
   padding: 1.6rem;
 }
-.headerSearchInput {
-  padding: 1rem;
-  border-radius: 1rem;
-  background-color: var(--color-white);
-}
-.headerSearchItem {
+.navbar__item {
   display: flex;
   align-items: center;
   position: relative;
   cursor: pointer;
 }
-.headerSearchItem .separator {
+.navbar__search {
+  padding: 1rem;
+  border-radius: 1rem;
+  background-color: var(--color-white);
+}
+.navbar__separator {
   display: inline-block;
   width: 1px;
   height: 30px;
   background-color: var(--color-text-400);
   margin: 0 1.6rem;
 }
-.headerIcon {
+.navbar__icon {
   width: 2.4rem;
   height: 2.4rem;
   display: inline-block;
 }
-.locationIcon {
+.navbar__location--icon {
   color: var(--color-rose-500);
 }
-.guestOptions {
-  background-color: #fff;
+.navbar__date {
+  position: absolute;
+  top: 50px;
+  left: -8rem;
+  z-index: 1001;
+}
+.navbar__date--icon {
+  color: var(--color-primary-700);
+}
+.navbar__date--dropdown {
+  margin-left: 1rem;
+}
+.guest-options {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.6rem;
+  background-color: var(--color-white);
   box-shadow: 0 0 10px #efefef;
   border-radius: 1.6rem;
   padding: 1.6rem;
   border: 1px solid var(--color-text-100);
   position: absolute;
   top: 5rem;
-  width: 220px;
+  width: 20rem;
   z-index: 1001;
 }
-.guestOptionItem {
+.guest-options__item {
   display: flex;
   align-items: center;
   gap: 1.6rem;
   justify-content: space-between;
 }
-.guestOptionItem:not(:last-child) {
-  margin-bottom: 1.6rem;
-}
-.guestOptionItem span,
-.guestOptionItem button {
+.guest-options__type {
   display: inline-block;
+  flex: 1;
 }
-.guestOptionItem .optionCounterBtn {
+.guest-options__counter {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+.guest-options__counter--btn {
   width: 2.4rem;
   height: 2.4rem;
   display: flex;
   justify-content: center;
   align-items: center;
   background-color: var(--color-text-100);
-  color: var(--text-600);
+  color: var(--color-text-700);
   border-radius: 0.5rem;
 }
-.optionText {
-  display: inline-block;
-  flex: 1;
-}
-.optionCounter {
-  display: flex;
-  align-items: center;
-  gap: 1.6rem;
-}
-.date {
-  position: absolute;
-  top: 50px;
-  left: -8rem;
-  z-index: 1001;
-}
-.dateIcon {
-  color: var(--color-primary-700);
-}
-.dateDropDown {
-  margin-left: 1rem;
-}
-.headerSearchBtn {
+.navbar__btn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -111,12 +109,13 @@
   padding: 1rem;
   border-radius: 1.6rem;
 }
-.userProfile {
+.navbar__user-profile {
   display: flex;
   align-items: center;
   column-gap: 1rem;
 }
-/*  location list */
+
+/* ===== LOCATIONS LIST ===== */
 .nearbyLocation {
   margin: 3rem auto;
 }

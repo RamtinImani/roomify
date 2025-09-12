@@ -54,33 +54,33 @@ export default function Header() {
 
   return (
     <header className="header">
-      <div className="headerSearch">
+      <nav className="navbar">
         {/* Home page button */}
-        <div className="headerSearchItem">
+        <div className="navbar__item">
           <Link to="/">
-            <button className="headerSearchBtn">
-              <HiHome className="headerIcon" />
+            <button className="navbar__btn">
+              <HiHome className="navbar__icon" />
             </button>
           </Link>
         </div>
         {/* Search for hotels */}
-        <div className="headerSearchItem">
-          <MdLocationOn className="headerIcon locationIcon" />
+        <div className="navbar__item">
+          <MdLocationOn className="navbar__icon navbar__location--icon" />
           <input
             value={destination}
             onChange={(e) => setDestination(e.target.value)}
             type="text"
-            className="headerSearchInput"
+            className="navbar__search"
             id="destination"
             name="destination"
             placeholder="Where to stay?"
           />
-          <span className="separator"></span>
+          <span className="navbar__separator"></span>
         </div>
         {/* Hotel date selector */}
-        <div className="headerSearchItem">
-          <HiCalendar className="headerIcon dateIcon" />
-          <div onClick={() => setOpenDate(!openDate)} className="dateDropDown">
+        <div className="navbar__item">
+          <HiCalendar className="navbar__icon navbar__date--icon" />
+          <div onClick={() => setOpenDate(!openDate)} className="navbar__date--dropdown">
             {`${format(date[0].startDate, "MM/dd/yyyy")} To ${format(
               date[0].endDate,
               "MM/dd/yyyy"
@@ -91,16 +91,16 @@ export default function Header() {
             <DateRange
               onChange={(item) => setDate([item.selection])}
               ranges={date}
-              className="date"
+              className="navbar__date"
               minDate={new Date()}
               moveRangeOnFirstSelection={true}
             />
           )}
-          <span className="separator"></span>
+          <span className="navbar__separator"></span>
         </div>
         {/* Hotel options */}
-        <div className="headerSearchItem">
-          <div id="optionDropDown" onClick={() => setOpenOptions(!openOptions)}>
+        <div className="navbar__item">
+          <div id="options-dropdown" onClick={() => setOpenOptions(!openOptions)}>
             {options.adult} Adult(s) - {options.children} Children - {options.room} Room(s)
           </div>
 
@@ -111,36 +111,36 @@ export default function Header() {
               setOpenOptions={setOpenOptions}
             />
           )}
-          <span className="separator"></span>
+          <span className="navbar__separator"></span>
         </div>
         {/* Hotel search button */}
-        <div className="headerSearchItem">
-          <button onClick={handleSearch} className="headerSearchBtn">
-            <HiSearch className="headerIcon" />
+        <div className="navbar__item">
+          <button onClick={handleSearch} className="navbar__btn">
+            <HiSearch className="navbar__icon" />
           </button>
         </div>
         {/* Hotel bookmarks button */}
-        <div className="headerSearchItem">
+        <div className="navbar__item">
           <Link to="/bookmarks">
-            <button className="headerSearchBtn">
-              <HiBookmark className="headerIcon" />
+            <button className="navbar__btn">
+              <HiBookmark className="navbar__icon" />
             </button>
           </Link>
         </div>
         {/* User Profile button */}
-        <div className="headerSearchItem">
+        <div className="navbar__item">
           <UserAuthentication />
         </div>
-      </div>
+      </nav>
     </header>
   );
 }
 
 function GuestOptionList({ options, handleOptions, setOpenOptions }) {
   const optionsRef = useRef();
-  useOutsideClick(optionsRef, "optionDropDown", () => setOpenOptions(false));
+  useOutsideClick(optionsRef, "options-dropdown", () => setOpenOptions(false));
   return (
-    <div className="guestOptions" ref={optionsRef}>
+    <div className="guest-options" ref={optionsRef}>
       <GuestOptionItem type="adult" options={options} minLimit={1} handleOptions={handleOptions} />
       <GuestOptionItem
         type="children"
@@ -155,22 +155,22 @@ function GuestOptionList({ options, handleOptions, setOpenOptions }) {
 
 function GuestOptionItem({ type, options, minLimit, handleOptions }) {
   return (
-    <div className="guestOptionItem">
-      <span className="optionText">{type}</span>
+    <div className="guest-options__item">
+      <span className="guest-options__type">{type}</span>
 
-      <div className="optionCounter">
+      <div className="guest-options__counter">
         <button
           onClick={() => handleOptions(type, "dec")}
-          className="optionCounterBtn"
+          className="guest-options__counter--btn"
           disabled={options[type] <= minLimit}
         >
-          <HiMinus className="icon" />
+          <HiMinus />
         </button>
 
         <span>{options[type]}</span>
 
-        <button onClick={() => handleOptions(type, "inc")} className="optionCounterBtn">
-          <HiPlus className="icon" />
+        <button onClick={() => handleOptions(type, "inc")} className="guest-options__counter--btn">
+          <HiPlus />
         </button>
       </div>
     </div>
@@ -189,16 +189,16 @@ export function UserAuthentication() {
   return (
     <div>
       {isAuthenticated ? (
-        <div className="userProfile">
+        <div className="navbar__user-profile">
           <span>{user.userName}</span>
-          <button onClick={handleLogoutUser} className="headerSearchBtn">
-            <MdLogout className="headerIcon" />
+          <button onClick={handleLogoutUser} className="navbar__btn">
+            <MdLogout className="navbar__icon" />
           </button>
         </div>
       ) : (
         <Link to="/login">
-          <button className="headerSearchBtn">
-            <HiUser className="headerIcon" />
+          <button className="navbar__btn">
+            <HiUser className="navbar__icon" />
           </button>
         </Link>
       )}
