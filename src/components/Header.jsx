@@ -55,7 +55,7 @@ export default function Header() {
   return (
     <header className="header">
       <div className="headerSearch">
-        {/* Hotel bookmarks button */}
+        {/* Home page button */}
         <div className="headerSearchItem">
           <Link to="/">
             <button className="headerSearchBtn">
