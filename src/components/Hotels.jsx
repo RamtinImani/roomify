@@ -8,7 +8,7 @@ export default function Hotels() {
   if (isLoadingHotels) return <Loader />;
 
   return (
-    <div className="searchList">
+    <div className="search-list">
       <h2>{hotels.length} Rooms Found for You</h2>
       {hotels.map((hotel) => {
         return (
@@ -16,14 +16,18 @@ export default function Hotels() {
             to={`/hotels/${hotel.id}?lat=${hotel.latitude}&lng=${hotel.longitude}`}
             key={hotel.id}
           >
-            <div className={`searchItem ${hotel.id === currentHotel?.id ? "current-hotel" : ""}`}>
-              <img src={hotel.thumbnail_url} alt={hotel.name} />
+            <div
+              className={`search-list__item ${
+                hotel.id === currentHotel?.id ? "current-hotel" : ""
+              }`}
+            >
+              <img src={hotel.thumbnail_url} alt={hotel.name} className="search-list__img" />
 
-              <div className="searchItemDesc">
-                <p className="location">{hotel.smart_location}</p>
-                <p className="name">{hotel.name}</p>
-                <p className="price">
-                  €&nbsp;{hotel.price}&nbsp; <span>night</span>
+              <div className="search-list__info">
+                <p className="search-list__info--location">{hotel.smart_location}</p>
+                <p className="search-list__info--name">{hotel.name}</p>
+                <p className="search-list__info--price">
+                  €&nbsp;{hotel.price}&nbsp; <span className="search-list__info--night">night</span>
                 </p>
               </div>
             </div>

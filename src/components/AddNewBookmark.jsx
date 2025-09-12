@@ -66,27 +66,33 @@ export default function AddNewBookmark() {
   return (
     <div>
       <h2>Bookmark New Location</h2>
-      <form action="" onSubmit={handleAddNewBookmark}>
-        <div className="formControl">
-          <label htmlFor="cityName">City:</label>
+      <form onSubmit={handleAddNewBookmark}>
+        <div className="form-control">
+          <label htmlFor="cityName" className="form-control__label">
+            City:
+          </label>
           <input
             value={cityName}
             onChange={(e) => setCityName(e.target.value)}
+            className="form-control__input"
             type="text"
             name="cityName"
             id="cityName"
           />
         </div>
-        <div className="formControl">
-          <label htmlFor="country">Country:</label>
+        <div className="form-control">
+          <label htmlFor="country" className="form-control__label">
+            Country:
+          </label>
           <input
             value={country}
             onChange={(e) => setCountry(e.target.value)}
+            className="form-control__input"
             type="text"
             name="country"
             id="country"
           />
-          <ReactCountryFlag className="flag" svg countryCode={countryCode} />
+          <ReactCountryFlag className="form-control__flag" svg countryCode={countryCode} />
         </div>
         <div className="buttons">
           <button

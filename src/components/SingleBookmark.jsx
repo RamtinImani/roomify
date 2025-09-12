@@ -24,7 +24,7 @@ export default function SingleBookmark() {
       >
         &larr; Back
       </button>
-      <div className="bookmarkItem">
+      <div className="bookmarks-list__item">
         <div>
           <ReactCountryFlag svg countryCode={currentBookmark.countryCode} />
           &nbsp; <strong>{currentBookmark.cityName}</strong>

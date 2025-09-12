@@ -25,7 +25,7 @@ export default function Map({ markersLocation = [] }) {
   }, [lat, lng]);
 
   return (
-    <div className="mapContainer">
+    <div className="map-container">
       <MapContainer className="map" center={mapCenter} zoom={13} scrollWheelZoom={true}>
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -34,7 +34,7 @@ export default function Map({ markersLocation = [] }) {
         {/* Change the map center */}
         <ChangeMapCenter position={mapCenter} />
         {/* User location button */}
-        <button onClick={getUserLocation} className="getLocation">
+        <button onClick={getUserLocation} className="user-location-btn">
           {isLoadingUserLocation ? "Loading" : <HiMapPin />}
         </button>
         {/* Map click detection */}

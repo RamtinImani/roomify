@@ -6,8 +6,8 @@ export default function AppLayout() {
   const { hotels } = useHotels();
 
   return (
-    <div className="appLayout">
-      <div className="sidebar">
+    <div className="app-layout">
+      <div className="app-sidebar">
         <Outlet />
       </div>
       <Map markersLocation={hotels} />

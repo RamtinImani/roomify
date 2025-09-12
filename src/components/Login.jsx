@@ -22,24 +22,30 @@ export default function Login() {
 
   return (
     <div>
-      <div className="loginContainer">
-        <h2>Login</h2>
-        <form onSubmit={handleLoginUser} className="form">
-          <div className="formControl">
-            <label htmlFor="email">Email:</label>
+      <div className="form-login">
+        <h2 className="form-login__title">Login</h2>
+        <form autoComplete="on" onSubmit={handleLoginUser}>
+          <div className="form-control">
+            <label htmlFor="email" className="form-control__label">
+              Email:
+            </label>
             <input
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              className="form-control__input"
               type="text"
               name="email"
               id="email"
             />
           </div>
-          <div className="formControl">
-            <label htmlFor="password">Password:</label>
+          <div className="form-control">
+            <label htmlFor="password" className="form-control__label">
+              Password:
+            </label>
             <input
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              className="form-control__input"
               type="password"
               name="password"
               id="password"

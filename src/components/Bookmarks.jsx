@@ -20,7 +20,7 @@ export default function Bookmarks() {
   return (
     <div>
       <h2>My Bookmarks</h2>
-      <div className="bookmarkList">
+      <div className="bookmarks-list">
         {bookmarks.map((bookmark) => {
           return (
             <Link
@@ -28,7 +28,7 @@ export default function Bookmarks() {
               to={`${bookmark.id}?lat=${bookmark.latitude}&lng=${bookmark.longitude}`}
             >
               <div
-                className={`bookmarkItem ${
+                className={`bookmarks-list__item ${
                   bookmark.id === currentBookmark?.id ? "current-bookmark" : ""
                 }`}
               >
@@ -38,7 +38,7 @@ export default function Bookmarks() {
                   &nbsp; <span>{bookmark.country}</span>
                 </div>
                 <button onClick={(event) => handleDeleteBookmark(event, bookmark.id)}>
-                  <HiTrash className="trash" />
+                  <HiTrash className="bookmarks-list__item--trash" />
                 </button>
               </div>
             </Link>

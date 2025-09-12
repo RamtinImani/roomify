@@ -6,8 +6,8 @@ export default function BookmarksLayout() {
   const { bookmarks } = useBookmarks();
 
   return (
-    <div className="appLayout">
-      <div className="sidebar">
+    <div className="app-layout">
+      <div className="app-sidebar">
         <Outlet />
       </div>
       <Map markersLocation={bookmarks} />
