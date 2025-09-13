@@ -2,6 +2,7 @@ import { useParams } from "react-router";
 import Loader from "./Loader";
 import { useHotels } from "../contexts/HotelsProvider";
 import { useEffect } from "react";
+import { HiEye, HiLocationMarker } from "react-icons/hi";
 
 export default function SingleHotel() {
   //! Access to hotel ID via web address
@@ -20,7 +21,9 @@ export default function SingleHotel() {
       <div className="location__info">
         <h2 className="location__info--name">{currentHotel.name}</h2>
         <div className="location__info--data">
-          {currentHotel.number_of_reviews} reviews - {currentHotel.smart_location}
+          <HiEye className="location__info--icon" /> <span>{currentHotel.number_of_reviews}</span>
+          <HiLocationMarker className="location__info--icon" />
+          <span>{currentHotel.smart_location}</span>
         </div>
         <img
           src={currentHotel.xl_picture_url}

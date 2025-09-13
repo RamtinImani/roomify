@@ -22,12 +22,17 @@ export default function LocationsList() {
               key={location.id}
               className="locations-list__item"
             >
-              <img src={location.thumbnail_url} alt={location.name} className="locations-list__item--img" />
+              <img
+                src={location.thumbnail_url}
+                alt={location.name}
+                className="locations-list__item--img"
+              />
               <div className="locations-list__item--info">
                 <p className="locations-list__item--location">{location.smart_location}</p>
                 <p className="locations-list__item--name">{location.name}</p>
                 <p className="locations-list__item--price">
-                  €&nbsp;{location.price}&nbsp; <span className="locations-list__item--night">night</span>
+                  €&nbsp;{location.price}&nbsp;{" "}
+                  <span className="locations-list__item--night">/ night</span>
                 </p>
               </div>
             </Link>

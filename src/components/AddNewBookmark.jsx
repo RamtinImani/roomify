@@ -65,7 +65,7 @@ export default function AddNewBookmark() {
 
   return (
     <div>
-      <h2>Bookmark New Location</h2>
+      <h2>Add New Bookmark</h2>
       <form onSubmit={handleAddNewBookmark}>
         <div className="form-control">
           <label htmlFor="cityName" className="form-control__label">
