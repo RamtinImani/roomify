@@ -1,7 +1,6 @@
 # 🏨 Roomify
 
-**Roomify** is a hotel discovery app built with React. It allows users to explore and filter hotels, view detailed information, and manage a list of bookmarked hotels. While it simulates authentication and authorization, the app is intended as a learning project to enhance React development skills.  
-⚠️ Currently, the app is only designed for **desktop** and is **not responsive** on mobile devices.
+**Roomify** is a hotel discovery app built with React. It allows users to explore and filter hotels, view detailed information, and manage a list of bookmarked hotels. While it simulates authentication and authorization, the app is intended as a learning project to enhance React development skills.
 
 ---
 
@@ -49,7 +48,7 @@ Follow these steps to run **Roomify** locally:
  
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/roomify.git
+git clone https://github.com/RamtinImani/roomify.git
 
 # Navigate into the project directory
 cd roomify
