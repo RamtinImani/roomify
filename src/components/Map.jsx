@@ -1,6 +1,6 @@
 import { MapContainer, Marker, Popup, TileLayer, useMap, useMapEvent } from "react-leaflet";
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { useNavigate } from "react-router";
 import useGeoLocation from "../hooks/useGeoLocation";
 import useUrlLocation from "../hooks/useUrlLocation";
 import { HiMapPin } from "react-icons/hi2";

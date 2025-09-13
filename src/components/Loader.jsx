@@ -12,7 +12,7 @@ export default function Loader() {
       }}
     >
       <p>Loading</p>
-      <LoaderIcon style={{ width: "1.3rem", height: "1.3rem" }} />
+      <LoaderIcon style={{ width: "1.5rem", height: "1.5rem" }} />
     </div>
   );
 }
